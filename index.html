@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        input {
+            padding: 10px;
+            width: 300px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Password Strength Analyzer</h1>
+
+    <input type="password" id="password" placeholder="Enter Password">
+    <br><br>
+
+    <button onclick="checkPassword()">Check Strength</button>
+
+    <div id="result"></div>
+
+    <script>
+        function checkPassword() {
+            let password = document.getElementById("password").value;
+            let score = 0;
+
+            if (password.length >= 8) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/[a-z]/.test(password)) score++;
+            if (/[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+
+            let result = document.getElementById("result");
+
+            if (score <= 2) {
+                result.innerHTML = "Weak Password";
+            } else if (score <= 4) {
+                result.innerHTML = "Medium Password";
+            } else {
+                result.innerHTML = "Strong Password";
+            }
+        }
+    </script>
+
+</body>
+</html>
